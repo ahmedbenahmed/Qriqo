@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Category extends Model
+{
+    public $timestamps = false;
+    protected $guarded = [];
+    protected $casts = ['discount_ends_at' => 'date', 'discount_percent' => 'integer', 'discount_amount' => 'float'];
+
+    public function items(): HasMany { return $this->hasMany(MenuItem::class); }
+}
